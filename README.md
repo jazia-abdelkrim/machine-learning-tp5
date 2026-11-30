@@ -116,12 +116,12 @@ filter methods.
 
 We compared the methods using:
 
-  Metric               What it measures
-  -------------------- ----------------------------------------------------
-  Accuracy             The proportion of all predictions that are correct
-  F1-score             The balance between precision and recall
-  Number of features   How much the feature set was reduced
-  Execution time       The computational cost of fitting and selection
+| Metric | What it measures |
+|---|---|
+| Accuracy | The proportion of all predictions that are correct |
+| F1-score | The balance between precision and recall |
+| Number of features | How much the feature set was reduced |
+| Execution time | The computational cost of fitting and selection |
 
 For the binary F1-score, we used `pos_label="M"` because malignant
 tumors were treated as the positive class.
@@ -138,40 +138,18 @@ after fitting the feature selection process on the training data.
 
 Fill in the table with the actual values produced by `final_results_df`.
 
-  --------------------------------------------------------------------------
-  Method              Number of  Test accuracy  Test F1-score    Selection +
-                       features                           (M)   fit time (s)
-  -------------- -------------- -------------- -------------- --------------
-  Baseline (all              30            ---            ---            ---
-  features)                                                   
+| Method | Features | Test accuracy | Test F1 (M) | Time (s) |
+|---|---:|---:|---:|---:|
+| Baseline | 30 | — | — | — |
+| Corr. | 23 | — | — | — |
+| ANOVA | 25 | — | — | — |
+| MI | 30 | — | — | — |
+| Forward | 10 | — | — | — |
+| Backward | 10 | — | — | — |
+| RFE | 10 | — | — | — |
+| RFECV | 29 | — | — | — |
 
-  Filter:                    21            ---            ---            ---
-  Correlation                                                 
-
-  Filter:                    25            ---            ---            ---
-  SelectKBest,                                                
-  F-score                                                     
-
-  Filter:                    30            ---            ---            ---
-  SelectKBest,                                                
-  Mutual                                                      
-  Information                                                 
-
-  Wrapper:                   10            ---            ---            ---
-  Forward                                                     
-  Selection                                                   
-
-  Wrapper:                   10            ---            ---            ---
-  Backward                                                    
-  Elimination                                                 
-
-  Wrapper: RFE               10            ---            ---            ---
-
-  Wrapper: RFECV             29            ---            ---            ---
-  --------------------------------------------------------------------------
-
-*The feature counts above reflect the selection matrix from this
-experiment. Replace the dashes with the actual evaluation results.*
+*The feature counts are calculated from the presence matrix below. Replace the dashes with the actual evaluation results from `final_results_df`.*
 
 ## 7. Feature Selection Presence Matrix
 
@@ -180,93 +158,62 @@ The following matrix shows which features were retained by each method.
 -   `1`: The feature was selected.
 -   `0`: The feature was not selected.
 
-  -----------------------------------------------------------------------------------------------------------------------
-  Feature                 Baseline   Correlation   SelectKBest    SelectKBest     Forward      Backward      RFE    RFECV
-                              (all                   (F-score)        (Mutual   Selection   Elimination          
-                         features)                               Information)                                    
-  -------------------- ----------- ------------- ------------- -------------- ----------- ------------- -------- --------
-  radius1                        1             0             1              1           1             0        0        1
+| Feature | Base | Corr. | ANOVA | MI | Forward | Backward | RFE | RFECV |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| radius1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+| texture1 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 |
+| perimeter1 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 1 |
+| area1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 1 |
+| smoothness1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+| compactness1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+| concavity1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
+| concave_points1 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| symmetry1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+| fractal_dimension1 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 1 |
+| radius2 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| texture2 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | 1 |
+| perimeter2 | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 1 |
+| area2 | 1 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| smoothness2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
+| compactness2 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| concavity2 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+| concave_points2 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
+| symmetry2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
+| fractal_dimension2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 1 |
+| radius3 | 1 | 0 | 1 | 1 | 1 | 0 | 1 | 1 |
+| texture3 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| perimeter3 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
+| area3 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 1 |
+| smoothness3 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 1 |
+| compactness3 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+| concavity3 | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| concave_points3 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| symmetry3 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fractal_dimension3 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
-  texture1                       1             1             1              1           0             1        0        1
-
-  perimeter1                     1             0             1              1           1             0        0        1
-
-  area1                          1             0             1              1           0             0        0        1
-
-  smoothness1                    1             1             1              1           0             0        0        1
-
-  compactness1                   1             1             1              1           0             0        0        1
-
-  concavity1                     1             1             1              1           1             0        0        1
-
-  concave_points1                1             1             1              1           0             1        1        1
-
-  symmetry1                      1             1             1              1           0             0        0        1
-
-  fractal_dimension1             1             1             0              1           1             0        0        1
-
-  radius2                        1             1             1              1           0             1        1        1
-
-  texture2                       1             1             0              1           1             1        0        1
-
-  perimeter2                     1             0             1              1           0             0        0        1
-
-  area2                          1             0             1              1           0             0        1        1
-
-  smoothness2                    1             1             0              1           0             0        0        1
-
-  compactness2                   1             1             1              1           0             1        1        1
-
-  concavity2                     1             1             1              1           0             0        0        1
-
-  concave_points2                1             1             1              1           1             0        0        1
-
-  symmetry2                      1             1             0              1           0             0        0        1
-
-  fractal_dimension2             1             1             0              1           0             0        0        1
-
-  radius3                        1             0             1              1           1             0        1        1
-
-  texture3                       1             1             1              1           1             1        1        1
-
-  perimeter3                     1             1             1              1           1             0        1        1
-
-  area3                          1             0             1              1           0             1        1        1
-
-  smoothness3                    1             1             1              1           1             1        0        1
-
-  compactness3                   1             1             1              1           0             0        0        1
-
-  concavity3                     1             1             1              1           0             1        1        1
-
-  concave_points3                1             1             1              1           0             0        1        1
-
-  symmetry3                      1             1             1              1           0             1        0        1
-
-  fractal_dimension3             1             1             1              1           0             0        0        0
-  -----------------------------------------------------------------------------------------------------------------------
+**Column key:** Base = baseline (all features); Corr. = correlation filtering; ANOVA = SelectKBest with F-score; MI = SelectKBest with Mutual Information. Forward and Backward refer to sequential feature selection. RFE and RFECV are wrapper methods.
 
 ## 8. Feature Selection Results and Observations
 
 Based on the presence matrix:
 
-  Method                               Number of selected features
-  ---------------------------------- -----------------------------
-  Baseline (all features)                                       30
-  Correlation Filtering                                         21
-  SelectKBest (ANOVA F-score)                                   25
-  SelectKBest (Mutual Information)                              30
-  Forward Selection                                             10
-  Backward Elimination                                          10
-  RFE                                                           10
-  RFECV                                                         29
+| Method | Selected features |
+|---|---:|
+| Baseline (all features) | 30 |
+| Correlation Filtering | 23 |
+| SelectKBest (ANOVA F-score) | 25 |
+| SelectKBest (Mutual Information) | 30 |
+| Forward Selection | 10 |
+| Backward Elimination | 10 |
+| RFE | 10 |
+| RFECV | 29 |
 
 ### Main Observations
 
 **Baseline:** The baseline retains all 30 features and provides a
 reference point for evaluating the effect of feature selection.
 
-**Correlation Filtering:** It retained 21 features and removed several
+**Correlation Filtering:** It retained 23 features and removed several
 measurements that were highly correlated with others. This reduces
 redundancy while preserving a relatively large feature subset.
 
@@ -295,17 +242,17 @@ scoring metric, the method favored keeping almost all features.
 
 ### Features Selected by Multiple Methods
 
-Some features appeared repeatedly across the reduced feature-selection
-methods:
+Some features appeared repeatedly across the seven feature-selection
+methods (excluding the baseline):
 
-  Feature             Number of methods selecting it
-  ----------------- --------------------------------
-  texture3                                         7
-  concavity3                                       5
-  concave_points1                                  5
-  radius3                                          5
-  perimeter3                                       5
-  smoothness3                                      5
+| Feature | Methods selecting it (out of 7) |
+|---|---:|
+| texture3 | 7 |
+| concavity3 | 6 |
+| concave_points1 | 6 |
+| perimeter3 | 6 |
+| smoothness3 | 6 |
+| radius3 | 5 |
 
 *Counts exclude the baseline and include the seven feature-selection
 methods.*
