@@ -136,20 +136,16 @@ malignant class.
 The final comparison evaluates each pipeline on the held-out test set
 after fitting the feature selection process on the training data.
 
-Fill in the table with the actual values produced by `final_results_df`.
-
-| Method | Features | Test accuracy | Test F1 (M) | Time (s) |
-|---|---:|---:|---:|---:|
-| Baseline | 30 | — | — | — |
-| Corr. | 23 | — | — | — |
-| ANOVA | 25 | — | — | — |
-| MI | 30 | — | — | — |
-| Forward | 10 | — | — | — |
-| Backward | 10 | — | — | — |
-| RFE | 10 | — | — | — |
-| RFECV | 29 | — | — | — |
-
-*The feature counts are calculated from the presence matrix below. Replace the dashes with the actual evaluation results from `final_results_df`.*
+|Method|Nb features|Test accuracy|Test F1-score|Selection + fit time \(s\)|
+|---|---|---|---|---|
+|Baseline \(all features\)|30|0\.9708|0\.96|0\.0161|
+|Filter: correlation|23|0\.9649|0\.9516|0\.1188|
+|Filter: SelectKBest, F-score|25|0\.9766|0\.9683|0\.0094|
+|Filter: SelectKBest, mutual information|30|0\.9708|0\.96|0\.2246|
+|Wrapper: Forward Selection|10|0\.9883|0\.9841|14\.6597|
+|Wrapper: Backward Elimination|10|0\.9649|0\.9516|20\.4451|
+|Wrapper: RFE|10|0\.9708|0\.96|0\.1208|
+|Wrapper: RFECV|29|0\.9708|0\.96|1\.0706|
 
 ## 7. Feature Selection Presence Matrix
 
